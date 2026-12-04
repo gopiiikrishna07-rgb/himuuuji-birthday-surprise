@@ -1,0 +1,1347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#160d12">
+<title>A Little Letter From The Heart ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Lato:wght@300;400;700&family=Parisienne&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --midnight:#160d12;
+  --cherry:#281019;
+  --wine:#4b182b;
+  --deep-wine:#70283e;
+  --gold:#b28a68;
+  --soft-gold:#d5b7a5;
+  --parchment:#ead8c5;
+  --ink:#49332d;
+  --rose:#b77b83;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html { scroll-behavior:smooth; }
+
+body {
+  min-height:100vh;
+  overflow-x:hidden;
+  color:var(--parchment);
+  background:
+    radial-gradient(ellipse at 50% 35%,rgba(91,34,53,.32),transparent 58%),
+    radial-gradient(ellipse at 10% 90%,rgba(94,35,52,.16),transparent 45%),
+    var(--midnight);
+  font-family:'Lato',sans-serif;
+}
+
+button { font:inherit; }
+
+#stars,#petals,#sparkles {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+#stars { z-index:0; }
+#petals { z-index:8; }
+#sparkles { z-index:10; }
+
+.ambient-glow {
+  position:fixed;
+  width:420px;
+  height:420px;
+  border-radius:50%;
+  background:rgba(133,55,77,.10);
+  filter:blur(100px);
+  pointer-events:none;
+  z-index:0;
+}
+
+.glow-one { top:-170px;left:-150px; }
+
+.glow-two {
+  right:-180px;
+  bottom:-170px;
+  background:rgba(178,138,104,.08);
+}
+
+.page-shell {
+  position:relative;
+  z-index:2;
+  min-height:100vh;
+}
+
+/* INTRO */
+
+.intro {
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px 55px;
+  transition:
+    opacity 1.2s ease,
+    transform 1.5s cubic-bezier(.2,.8,.2,1),
+    filter 1.2s ease;
+}
+
+.intro.hide {
+  opacity:0;
+  transform:scale(1.08) translateY(-25px);
+  filter:blur(12px);
+  pointer-events:none;
+}
+
+.eyebrow {
+  color:var(--soft-gold);
+  text-transform:uppercase;
+  letter-spacing:5px;
+  font-size:10px;
+  margin-bottom:23px;
+  opacity:0;
+  animation:riseIn 1s .3s forwards;
+}
+
+.intro h1 {
+  font-family:'Parisienne',cursive;
+  font-size:clamp(3.4rem,10vw,6.6rem);
+  font-weight:400;
+  line-height:1.1;
+  color:#e8cbb6;
+  text-shadow:0 0 35px rgba(205,151,133,.17);
+  opacity:0;
+  animation:riseIn 1.2s .5s forwards;
+}
+
+.intro-subtitle {
+  margin-top:18px;
+  color:#c9a99c;
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.15rem,3vw,1.55rem);
+  font-style:italic;
+  letter-spacing:1px;
+  opacity:0;
+  animation:riseIn 1s .9s forwards;
+}
+
+.intro-divider {
+  display:flex;
+  align-items:center;
+  gap:15px;
+  margin:28px 0 23px;
+  color:var(--gold);
+  opacity:0;
+  animation:riseIn 1s 1.1s forwards;
+}
+
+.intro-divider::before,
+.intro-divider::after {
+  content:'';
+  height:1px;
+  width:55px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.intro-divider::after { transform:rotate(180deg); }
+
+.intro-note {
+  color:#b99c91;
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;
+  line-height:1.8;
+  opacity:0;
+  animation:riseIn 1s 1.3s forwards;
+}
+
+@keyframes riseIn {
+  from { opacity:0;transform:translateY(20px); }
+  to { opacity:1;transform:translateY(0); }
+}
+
+/* ENVELOPE SCENE */
+
+.envelope-scene {
+  position:relative;
+  width:min(390px,86vw);
+  height:275px;
+  margin-top:43px;
+  perspective:1200px;
+  opacity:0;
+  animation:envelopeArrive 1.2s 1.5s forwards;
+}
+
+@keyframes envelopeArrive {
+  from { opacity:0;transform:translateY(35px) scale(.94); }
+  to { opacity:1;transform:translateY(0) scale(1); }
+}
+
+.envelope {
+  position:absolute;
+  width:100%;
+  height:220px;
+  bottom:0;
+  background:linear-gradient(145deg,#682d40,#3a1727 75%);
+  border:1px solid rgba(213,183,165,.35);
+  border-radius:5px;
+  box-shadow:
+    0 30px 70px rgba(0,0,0,.45),
+    0 0 35px rgba(153,72,91,.12),
+    inset 0 1px rgba(255,255,255,.08);
+  transform-style:preserve-3d;
+  animation:envelopeFloat 4.5s ease-in-out infinite;
+}
+
+@keyframes envelopeFloat {
+  0%,100% { transform:translateY(0) rotate(-.3deg); }
+  50% { transform:translateY(-9px) rotate(.3deg); }
+}
+
+.envelope-back {
+  position:absolute;
+  inset:0;
+  background:#4b1c2d;
+  clip-path:polygon(0 0,100% 0,50% 62%);
+  z-index:1;
+}
+
+/*
+  IMPORTANT ENVELOPE LAYERS:
+
+  1 = envelope back / opened flap
+  2 = letter while it is inside the envelope
+  4 = front pocket
+  5 = letter after it clears the pocket
+  6 = closed flap
+*/
+
+.envelope-letter {
+  position:absolute;
+  left:8%;
+  width:84%;
+  height:190px;
+  bottom:12px;
+  background:linear-gradient(145deg,#f0dfca,#d8bea4);
+  border:1px solid rgba(103,69,54,.3);
+  z-index:2;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start;
+  padding-top:30px;
+  color:#6a493f;
+  font-family:'Parisienne',cursive;
+  font-size:2rem;
+  box-shadow:0 0 20px rgba(0,0,0,.15);
+  transform:translateY(0) rotate(0) scale(1);
+  transition:
+    transform 1.9s cubic-bezier(.16,.85,.25,1),
+    opacity .7s ease;
+}
+
+/* First movement: letter rises behind the front pocket */
+.envelope-letter.rising {
+  transform:translateY(-175px) rotate(-3deg) scale(1.12);
+}
+
+/* Second movement: letter clears the front pocket */
+.envelope-letter.emerged {
+  z-index:5;
+  transform:translateY(-175px) rotate(-3deg) scale(1.12);
+}
+
+.envelope-front {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(145deg,#6a2a40,#40192b);
+  clip-path:polygon(0 100%,0 0,50% 62%,100% 0,100% 100%);
+  z-index:4;
+}
+
+.envelope-flap {
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:125px;
+  background:linear-gradient(155deg,#79394c,#542236);
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  transform-origin:top center;
+  transform:rotateX(0deg);
+  z-index:6;
+  transition:transform 1.35s cubic-bezier(.2,.7,.2,1);
+  backface-visibility:visible;
+  filter:drop-shadow(0 4px 3px rgba(0,0,0,.18));
+}
+
+.envelope.open .envelope-flap {
+  transform:rotateX(180deg);
+  z-index:1;
+}
+
+/* SEAL */
+
+.seal-button {
+  position:absolute;
+  width:72px;
+  height:72px;
+  left:50%;
+  top:103px;
+  transform:translateX(-50%);
+  border:2px solid rgba(213,183,165,.65);
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#b65a68,#76283c 65%,#4b182b);
+  box-shadow:
+    0 5px 15px rgba(0,0,0,.3),
+    inset 0 2px 5px rgba(255,255,255,.2),
+    0 0 24px rgba(183,123,131,.18);
+  z-index:9;
+  display:grid;
+  place-items:center;
+  color:#e6c3ad;
+  font-family:'Parisienne',cursive;
+  font-size:32px;
+  cursor:pointer;
+  transition:
+    opacity .5s ease,
+    transform .6s ease,
+    box-shadow .4s ease;
+  animation:sealPulse 2.8s ease-in-out infinite;
+  -webkit-tap-highlight-color:transparent;
+}
+
+@keyframes sealPulse {
+  0%,100% {
+    box-shadow:
+      0 5px 15px rgba(0,0,0,.3),
+      inset 0 2px 5px rgba(255,255,255,.2),
+      0 0 20px rgba(183,123,131,.15);
+  }
+  50% {
+    box-shadow:
+      0 5px 15px rgba(0,0,0,.3),
+      inset 0 2px 5px rgba(255,255,255,.2),
+      0 0 38px rgba(218,157,158,.48);
+  }
+}
+
+.seal-button:hover {
+  transform:translateX(-50%) scale(1.09);
+}
+
+.seal-button:active {
+  transform:translateX(-50%) scale(.93);
+}
+
+.seal-button.break {
+  opacity:0;
+  transform:translateX(-50%) scale(1.9) rotate(30deg);
+  pointer-events:none;
+}
+
+.seal-hint {
+  margin-top:27px;
+  color:rgba(213,183,165,.68);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  opacity:0;
+  animation:hintAppear 1s 2.2s forwards,hintGlow 3s 3s ease-in-out infinite;
+}
+
+@keyframes hintAppear { to { opacity:1; } }
+
+@keyframes hintGlow {
+  0%,100% { text-shadow:0 0 0 transparent; }
+  50% { text-shadow:0 0 12px rgba(213,183,165,.4); }
+}
+
+/* GOLD PARTICLES */
+
+.particle {
+  position:fixed;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#e5bd83;
+  pointer-events:none;
+  z-index:20;
+  box-shadow:0 0 12px #d6a96e;
+  animation:particleBurst 1.1s ease-out forwards;
+}
+
+@keyframes particleBurst {
+  0% { opacity:1;transform:translate(0,0) scale(1); }
+  100% {
+    opacity:0;
+    transform:translate(var(--dx),var(--dy)) scale(.1);
+  }
+}
+
+/* LETTER EXPERIENCE */
+
+.letter-experience {
+  position:relative;
+  z-index:3;
+  width:100%;
+  padding:50px 16px 110px;
+  opacity:0;
+  transform:translateY(45px) scale(.97);
+  filter:blur(7px);
+  pointer-events:none;
+  display:none;
+  transition:
+    opacity 1.3s ease,
+    transform 1.5s cubic-bezier(.2,.8,.2,1),
+    filter 1.2s ease;
+}
+
+.letter-experience.visible { display:block; }
+
+.letter-experience.reveal {
+  opacity:1;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+  pointer-events:auto;
+}
+
+.letter-heading {
+  text-align:center;
+  margin:0 auto 38px;
+}
+
+.letter-heading .small-label {
+  text-transform:uppercase;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:5px;
+  margin-bottom:13px;
+}
+
+.letter-heading h2 {
+  font-family:'Parisienne',cursive;
+  font-size:clamp(2.8rem,8vw,4.8rem);
+  font-weight:400;
+  color:#e8cbb6;
+}
+
+.letter-heading p {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:#b99c91;
+  font-size:1.2rem;
+  margin-top:8px;
+}
+
+/* PAPER */
+
+.paper-wrap {
+  width:min(760px,100%);
+  margin:0 auto;
+  perspective:1200px;
+}
+
+.paper {
+  position:relative;
+  overflow:hidden;
+  padding:clamp(30px,6vw,66px) clamp(22px,7vw,76px);
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 10%,rgba(255,255,255,.35),transparent 35%),
+    radial-gradient(ellipse at 90% 90%,rgba(133,84,55,.12),transparent 38%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(113,76,52,.025) 0,
+      rgba(113,76,52,.025) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(135deg,#f0dfca,#e4ceb5 60%,#d8bea3);
+  border:1px solid rgba(255,231,207,.65);
+  box-shadow:
+    0 35px 90px rgba(0,0,0,.42),
+    0 0 0 7px rgba(178,138,104,.08),
+    inset 0 0 55px rgba(118,75,49,.10);
+  transform-origin:top center;
+  animation:paperUnfold 1.5s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes paperUnfold {
+  from {
+    opacity:0;
+    transform:rotateX(12deg) translateY(35px) scale(.96);
+    clip-path:inset(0 0 100% 0);
+  }
+  to {
+    opacity:1;
+    transform:rotateX(0) translateY(0) scale(1);
+    clip-path:inset(0 0 0 0);
+  }
+}
+
+.paper::before {
+  content:'';
+  position:absolute;
+  inset:12px;
+  border:1px solid rgba(129,84,59,.23);
+  pointer-events:none;
+}
+
+.paper::after {
+  content:'✦';
+  position:absolute;
+  top:25px;
+  right:28px;
+  color:rgba(130,84,62,.35);
+  font-size:20px;
+}
+
+.paper-top {
+  text-align:center;
+  margin-bottom:37px;
+}
+
+.paper-top .ornament {
+  color:#a4775c;
+  font-size:20px;
+  letter-spacing:8px;
+  margin-bottom:13px;
+}
+
+.paper-top .date-line {
+  color:#97735d;
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:3px;
+}
+
+.letter-greeting {
+  font-family:'Parisienne',cursive;
+  font-size:clamp(2rem,5vw,2.8rem);
+  color:#744354;
+  margin-bottom:24px;
+}
+
+.letter-copy {
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.12rem,2.7vw,1.34rem);
+  line-height:1.95;
+  color:#533d35;
+}
+
+.letter-copy p { margin:0 0 22px; }
+
+.letter-copy .emphasis {
+  color:#793d50;
+  font-style:italic;
+}
+
+.letter-copy .center-line {
+  text-align:center;
+  font-family:'Parisienne',cursive;
+  color:#82495b;
+  font-size:clamp(1.8rem,5vw,2.3rem);
+  margin:27px 0;
+  line-height:1.4;
+}
+
+/* PHOTO MEMORIES */
+
+.memory-frame {
+  width:min(330px,88%);
+  margin:35px auto 40px;
+  padding:12px 12px 17px;
+  background:#f7eee3;
+  box-shadow:
+    0 12px 25px rgba(74,43,31,.20),
+    0 2px 5px rgba(74,43,31,.10);
+  border:1px solid rgba(128,87,62,.2);
+  position:relative;
+  opacity:0;
+  transform:translateY(30px) rotate(-2deg) scale(.97);
+  transition:
+    opacity 1s ease,
+    transform 1.1s cubic-bezier(.2,.8,.2,1);
+}
+
+.memory-frame.show {
+  opacity:1;
+  transform:translateY(0) rotate(-1.3deg) scale(1);
+}
+
+.memory-frame:nth-of-type(even).show {
+  transform:translateY(0) rotate(1.5deg) scale(1);
+}
+
+.memory-frame img {
+  display:block;
+  width:100%;
+  height:225px;
+  object-fit:cover;
+  background:linear-gradient(135deg,#d6bda8,#b98f82);
+  border:1px solid rgba(105,74,58,.12);
+}
+
+.memory-frame figcaption {
+  padding-top:12px;
+  text-align:center;
+  color:#785b4d;
+  font-family:'Parisienne',cursive;
+  font-size:1.45rem;
+}
+
+.memory-frame .tape {
+  position:absolute;
+  width:75px;
+  height:22px;
+  top:-10px;
+  left:50%;
+  transform:translateX(-50%) rotate(-3deg);
+  background:rgba(183,143,119,.48);
+  border-left:1px dashed rgba(115,79,61,.25);
+  border-right:1px dashed rgba(115,79,61,.25);
+  z-index:2;
+}
+
+/* TEXT REVEALS */
+
+.reveal-item {
+  opacity:0;
+  transform:translateY(22px);
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.8,.2,1);
+}
+
+.reveal-item.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.paper-signoff {
+  margin-top:32px;
+  text-align:right;
+  color:#65453c;
+}
+
+.paper-signoff .signoff-small {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;
+  font-style:italic;
+}
+
+.paper-signoff .signature {
+  display:block;
+  font-family:'Parisienne',cursive;
+  color:#82495b;
+  font-size:clamp(2.3rem,6vw,3.2rem);
+  margin-top:4px;
+}
+
+.paper-bottom {
+  text-align:center;
+  margin-top:45px;
+  color:#a17a61;
+  font-size:17px;
+  letter-spacing:8px;
+}
+
+/* ENDING */
+
+.final-moment {
+  width:min(760px,100%);
+  margin:85px auto 0;
+  padding:0 15px;
+  text-align:center;
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity 1.3s ease,transform 1.3s ease;
+}
+
+.final-moment.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.final-ornament {
+  color:var(--gold);
+  font-size:24px;
+  margin-bottom:20px;
+  letter-spacing:12px;
+}
+
+.final-moment h2 {
+  font-family:'Parisienne',cursive;
+  font-size:clamp(2.8rem,8vw,5rem);
+  font-weight:400;
+  color:#e7c7b4;
+  line-height:1.2;
+}
+
+.final-moment p {
+  max-width:520px;
+  margin:22px auto 0;
+  font-family:'Cormorant Garamond',serif;
+  color:#c7a99c;
+  font-size:clamp(1.2rem,3vw,1.5rem);
+  line-height:1.8;
+}
+
+.final-heart {
+  display:inline-block;
+  margin-top:35px;
+  font-size:28px;
+  color:#c68b91;
+  animation:heartGlow 2.5s ease-in-out infinite;
+}
+
+@keyframes heartGlow {
+  0%,100% {
+    transform:scale(1);
+    filter:drop-shadow(0 0 5px rgba(198,139,145,.15));
+  }
+  50% {
+    transform:scale(1.18);
+    filter:drop-shadow(0 0 17px rgba(198,139,145,.65));
+  }
+}
+
+.end-divider {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:15px;
+  margin:35px 0;
+  color:var(--gold);
+}
+
+.end-divider::before,
+.end-divider::after {
+  content:'';
+  width:65px;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold));
+}
+
+.end-divider::after { transform:rotate(180deg); }
+
+.last-whisper {
+  font-family:'Parisienne',cursive;
+  font-size:clamp(1.8rem,5vw,2.5rem);
+  color:#d5b7a5;
+}
+
+.journey-end {
+  margin-top:70px;
+  padding:30px 15px 0;
+  border-top:1px solid rgba(178,138,104,.18);
+}
+
+.journey-end .tiny {
+  color:rgba(213,183,165,.5);
+  font-size:9px;
+  text-transform:uppercase;
+  letter-spacing:4px;
+  margin-bottom:15px;
+}
+
+.journey-end p {
+  color:rgba(213,183,165,.65);
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;
+  font-style:italic;
+}
+
+.replay-button {
+  margin-top:30px;
+  padding:13px 24px;
+  border:1px solid rgba(213,183,165,.4);
+  background:transparent;
+  border-radius:40px;
+  color:#d5b7a5;
+  letter-spacing:2px;
+  font-size:9px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:.35s ease;
+}
+
+.replay-button:hover {
+  background:rgba(178,138,104,.12);
+  border-color:var(--gold);
+  transform:translateY(-2px);
+}
+
+/* PETALS */
+
+.petal {
+  position:fixed;
+  top:-30px;
+  z-index:8;
+  pointer-events:none;
+  color:rgba(190,119,130,.55);
+  font-size:15px;
+  animation:petalFall linear forwards;
+}
+
+@keyframes petalFall {
+  0% {
+    transform:translate3d(0,-5vh,0) rotate(0deg);
+    opacity:0;
+  }
+  10% { opacity:.8; }
+  90% { opacity:.65; }
+  100% {
+    transform:translate3d(65px,110vh,0) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width:600px) {
+  .intro { padding:35px 17px 45px; }
+
+  .eyebrow { letter-spacing:3.5px; }
+
+  .intro h1 { font-size:clamp(3.2rem,14vw,4.5rem); }
+
+  .intro-note { font-size:1.12rem; }
+
+  .envelope-scene {
+    width:min(340px,88vw);
+    height:240px;
+    margin-top:36px;
+  }
+
+  .envelope { height:190px; }
+
+  .envelope-flap { height:108px; }
+
+  .seal-button {
+    top:88px;
+    width:65px;
+    height:65px;
+  }
+
+  .envelope-letter.rising,
+  .envelope-letter.emerged {
+    transform:translateY(-132px) rotate(-3deg) scale(1.05);
+  }
+
+  .seal-hint {
+    margin-top:22px;
+    font-size:9px;
+    letter-spacing:2.3px;
+  }
+
+  .letter-experience { padding:35px 11px 75px; }
+
+  .letter-heading { margin-bottom:27px; }
+
+  .paper { padding:35px 25px; }
+
+  .paper::before { inset:8px; }
+
+  .paper-top { margin-bottom:27px; }
+
+  .letter-copy {
+    font-size:1.17rem;
+    line-height:1.85;
+  }
+
+  .memory-frame {
+    width:min(290px,94%);
+    margin:30px auto 35px;
+  }
+
+  .memory-frame img { height:190px; }
+
+  .final-moment { margin-top:65px; }
+}
+
+@media (max-height:700px) and (min-width:601px) {
+  .intro {
+    padding-top:25px;
+    padding-bottom:30px;
+  }
+
+  .envelope-scene {
+    margin-top:25px;
+    height:235px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior:auto !important;
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<div id="petals"></div>
+<canvas id="sparkles"></canvas>
+
+<div class="ambient-glow glow-one"></div>
+<div class="ambient-glow glow-two"></div>
+
+<main class="page-shell">
+
+  <!-- OPENING -->
+
+  <section class="intro" id="intro">
+
+    <div class="eyebrow">One last thing from your baby boy ♡</div>
+
+    <h1>There's Still A Little More Of My Heart</h1>
+
+    <p class="intro-subtitle">
+      You thought I was done being extra about you? Not even close baby 
+    </p>
+
+    <div class="intro-divider">✦</div>
+
+    <p class="intro-note">
+      A few words, but countless feelings,<br>
+      and one girl who's behind all of them
+    </p>
+
+    <div class="envelope-scene">
+
+      <div class="envelope" id="envelope">
+
+        <div class="envelope-back"></div>
+
+        <div class="envelope-letter" id="envelopeLetter">
+          For you My Wifeyy ♡
+        </div>
+
+        <div class="envelope-front"></div>
+
+        <div class="envelope-flap"></div>
+
+        <button
+          class="seal-button"
+          id="sealButton"
+          aria-label="Open your sealed letter"
+          type="button"
+        >H</button>
+
+      </div>
+
+    </div>
+
+    <div class="seal-hint" id="sealHint">
+      Tap the little seal ♡
+    </div>
+
+  </section>
+
+
+  <!-- LETTER EXPERIENCE -->
+
+  <section class="letter-experience" id="letterExperience">
+
+    <header class="letter-heading">
+      <div class="small-label">A few more words from the one who's all yours</div>
+      <h2>If My Heart Could Write, It Would Write You</h2>
+      <p>No hurry baby girl This one's is for you my love</p>
+    </header>
+
+    <div class="paper-wrap">
+
+      <article class="paper" id="paper">
+
+        <div class="paper-top">
+          <div class="ornament">✧ ♡ ✧</div>
+          <div class="date-line">Written with a little extra love</div>
+        </div>
+
+        <div class="letter-greeting reveal-item">
+          Mera Baacha ♡
+        </div>
+
+        <!-- EDIT YOUR LETTER HERE -->
+
+        <div class="letter-copy">
+
+          <p class="reveal-item">
+            Happiesttt birthdayyyyy My Wifeyyy my love my everything i love you soooo sooo sooo soooo muuuchhhh meri jaan i can't express in words like bht zyada jiii mera sb kuch aap hee ho aur bht bht saara happy birthday meri jaan
+            yk It's My Baby's Birthday a very special day in my life aur baaki ke saare bhi aap hee ho unka reason special bnne ka ab ik abhi humari situation surrounding ki thodi risky hai and uske chlte we had decided ki iss saal no gifts and nothing but yrr aap hee btao how can YOUR Baby Boy can stay calm without doing anything special for you on Your BIRTHDAY 
+            naah naah naah disposible ji so i came up with this idea i hope you like it baby kesa lgaa apko ? har ek page apko mind mai rkhtey huy bnaaya hai embedded with my love for you ab yr ik aapki 12th hai pre boards bhi hai bp ke ghr apne ghr waali situation bhi hai restrictions on phn bhi hai so i thought this would be a better way of giving you a little surprise hehehehe..
+          </p>
+
+          <p class="reveal-item">
+            I wish baby i will always able to find new new ways to love you more and more and make you happy smiling for rest of our life i will be a better partner for you day by day koi kasar ni chordhunga but yrrr unfortunately iss janam ke saare birthdays kaam prd jayengy mere pyaar ke aage so we will have to take multiple re birth and find each other as soon as possible and i will love you more and more till next birth and this never ending cycle will go forever 
+          </p>
+
+          
+
+          <p class="reveal-item">
+            aapko ptaa hai while creating this you have no idea mai apse aur kitna zyada obsessed ho chuka hun mtlb somewhere i fill like kaash vo 15 saal 8 mahine 19 din mai bhi mai aapke saath hotaa apko pyaar krta ik it's sounding unrealistic but suuchi mai yrr har saal har din aap Pehle se zyada pyaare cute hotey jaare aur mai pyaar mai giirdta jaara yk 7/12/2009 is my fav date ohh sorry it's my second fav date first would always be 26/03/25 the day i saw you for the first time tbhi toh mujhe pta chlaa ki meri aage ki life itnii khubsurat hone waali hai
+          </p>
+
+          <p class="reveal-item">
+            Seriously baby you have no idea how many things i had already imagined for us like shaddi ke aage humari kuchupuuchu tk mai phouch chuka hun ek din toh humari kuuchupuuchu ki shaddi hori thhi vaha tk chlaa gya thha pr i want you to know that agr mai apna kal dekhta hun toh mai apna ni dekhta mai humara kal dekhta hun jismey aap mere saath ho everyday and idk what else would be there agr aap ni ho toh aur mujhe vo jaan na bhi ni hai cuz ik you'll always be with me after you're my most special gift of my birthday yrrr MmmmHhhmmmm and for your birthday i too have a special gift for you any guesses ?
+          </p>
+
+          <div class="center-line reveal-item">
+            i'm the luckiest guy to have you in my life and i'm the luckiest guy to be yours 
+          </div>
+
+         
+
+          <p class="reveal-item">
+            i'm already all yours baby all yours sirf aur sirf aapka hun baby there's something else and it is a promise yes mai aapse ek wada krta hun life mai aage dheer saari prblms ayegi situations bnegi loog aayengy trh trh ke utaar chrdaav hongey but i'm always be the one jo apke saath hoga apka haath pkrd ke zoor se apke saath khrda hoga emotionally physically both ways (like rn emotionally cuz physically thoda duur hai na) pr humesha aapke saath rhunga kuch bhi ho jay apko kbhi essa feel ni hone dunga ki aap akele ho naaah jii humesha apse chipke rhunga aapko apni bahon mai liye godi mei bithaay koi kuch keh kr btaay apko muh bnd ni krdiya toh mei bhi GOPI KRISHNA CHOUDHARY CHHETRI ni i'm a proud patni bhakat and yeah that's my promise to you aap dekhna jese normal ghro mai hota hai ki beta apni psnd ki bahu laata hai aur sasural waale boltey ki ye toh jibaan chlaane waali bahu leaaya apne mai ulta hoga humare ghr waale bolengy ki arry mt bolo vrna himani ka pati aake suuna na chalu krdega jibaan chlaane waala damad aagya glti se himani ke baare mai kuch essa mt bolna vo shuru hoga toh rukega ni and mummsi aur papa vo proud waali huussii mai huus reh hongey smirk krtey huy dekhna aap jii aur i love youuu i love you i love youuu jiiiiiii 
+          </p>
+
+          <p class="reveal-item">
+            we have so many things to do together mera baby 17 ka hogya yrrrrrr agle saal adult omgggggggggggg darling you're growing up so fast jiii and through the years emotionally bhi but yk na one thing ki aap mere liye mera chotuu sa gulluu mullu sa pyaaluu saa kuuuchuuupuuuchuuu cuuuttttuu little baby princess hee rhoge humesha humare kuchupuchu ane ke baad bhi Pehle bhi and and I wish ji i really wish aapko life mai saari khuushiya miley bht zyada successful ho life mai on top of that rn ki boards mai bht acche 90%+ aay saath hee IPMAT bhi phood du aur sbhi ghr waale bht zyada proud feel kre mai toh sedha party lene aaoungaa jiii ghr nd i believe in you babyyyy just do your best bhgwaan ji ke fav ho aap toh baaki sb vo dekh lengy tension ni krnaa nd mai bhi 24*7 unko remind dilaane ke liye hun jii 
+          </p>
+
+
+          <p class="reveal-item">
+            Once again Happyyyyyyyyyyyyyyyyyyy Happppppppppyyyyyyyyyy Birthdayyyyyyyyyyy my baachaaa yupp mera bacha huustey raho apne swag mai rho himu ji the one and only himani jiii jese full masti maaza cutee tantrums unexpected bakchodi totally kisi ki baato negative taunts inn sbse aapna mood kbhi bhi khraab ni hone du ignore ji sbko jawaab dengy apn chinta ni krna koi gile shiqkve ni rkhengy sbka hisaab krengy aapka pati hai na aapke saath mai hun na just chiyaaonn chiyaaon just chiyaaaonnn mera strong bacha heina strong baby girl 
+            aur apne apni life ki next journey bhi saath mai krengy bhrosaa rkho sb apne favour mai hoga hume bs mehnat krni haiii fhaal bhgwaan ji ke yaha se chura kr leaounga kuch bhi krunga bss mehant krni hai okkiee aapke ( jo ki ab mere bhi hai ) sapne puure krne hai as i say together we can and we will and we had
+          </p>
+
+          <p class="reveal-item">
+            UMMMMAAAAAAHHHHHHHHHHHHHH ek baar firse Happy Birthday Darling I love you Himu jii My Wifeyyyyyyyyyy meri choudharan humesha pyaar krta rhunga zindagi bhr saath rehna hai ab toh puchunga bhi ni ki rhoge naah naah ab toh ji mai hee hun aur aap hee ho bss mai aap hum 2 dil ek dhakhan ek saans zindagi bhr saath saath Pyaar bhrdta rhega pyaar bhrdta rhega aur bhrdta rhega
+          </p>
+
+          <p class="reveal-item emphasis">
+            Thu Thu Thu Thu Thu kisi ki nazar na lgee mere baachu ko aur humare pyaar ko Umaaaaaahhhhhhhhh........
+          </p>
+
+        </div>
+
+        <!-- END OF EDITABLE LETTER -->
+
+        <div class="paper-signoff reveal-item">
+          <span class="signoff-small">In this life and every one after</span>
+          <span class="signature">Yours and only yours babudiii ♡</span>
+        </div>
+
+        <div class="paper-bottom">✦ &nbsp; ♡ &nbsp; ✦</div>
+
+      </article>
+
+    </div>
+
+
+    <!-- FINAL CHAPTER -->
+
+    <section class="final-moment" id="finalMoment">
+
+      <div class="final-ornament">✧ ♡ ✧</div>
+
+      <h2>The Letter Ends, But Your Man Doesn't Run Out Of Love</h2>
+
+      <p>
+        I hope you always remember that somewhere in this world, there's a boy who believes in you, roots for you, adores you, and wants to see you win at everything life has to offer and more. And that boy is me, your baby boy, and I love you more than words can ever express.
+      </p>
+
+      <div class="final-heart">♡</div>
+
+      <div class="end-divider">✦</div>
+
+      <div class="last-whisper">
+        Happy Birthday Meri Jaan♡♡♡
+      </div>
+
+      <div class="journey-end">
+        <div class="tiny">Mission: Make My Baby Girl Feel Loved — Complete ♡</div>
+
+        <p>
+          Just a little birthday surprise from the guy who plans a whole future with you.<br>
+          Ready to create more memories with me?
+        </p>
+
+        <button class="replay-button" id="replayButton">
+          Read the letter again Because You Can Never Have Too Much Of Me
+        </button>
+      </div>
+
+    </section>
+
+  </section>
+
+</main>
+
+
+<script>
+/* STAR BACKGROUND */
+
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+
+let stars = [];
+let canvasWidth = 0;
+let canvasHeight = 0;
+
+function resizeCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  canvasWidth = window.innerWidth;
+  canvasHeight = window.innerHeight;
+
+  canvas.width = canvasWidth * dpr;
+  canvas.height = canvasHeight * dpr;
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  stars = Array.from(
+    { length:Math.min(110,Math.floor(canvasWidth / 9)) },
+    () => ({
+      x:Math.random() * canvasWidth,
+      y:Math.random() * canvasHeight,
+      radius:Math.random() * 1.2 + .2,
+      alpha:Math.random() * .5 + .15,
+      speed:Math.random() * .008 + .002,
+      phase:Math.random() * Math.PI * 2
+    })
+  );
+}
+
+function drawStars(time) {
+  ctx.clearRect(0,0,canvasWidth,canvasHeight);
+
+  stars.forEach(star => {
+    const alpha =
+      star.alpha + Math.sin(time * star.speed + star.phase) * .15;
+
+    ctx.beginPath();
+    ctx.arc(star.x,star.y,star.radius,0,Math.PI * 2);
+    ctx.fillStyle =
+      `rgba(230,201,183,${Math.max(.05,alpha)})`;
+    ctx.fill();
+  });
+
+  requestAnimationFrame(drawStars);
+}
+
+resizeCanvas();
+window.addEventListener('resize',resizeCanvas);
+requestAnimationFrame(drawStars);
+
+
+/* GOLD PARTICLE BURST */
+
+function burstParticles(x,y) {
+  for (let i = 0; i < 28; i++) {
+    const particle = document.createElement('span');
+    particle.className = 'particle';
+
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 35 + Math.random() * 95;
+
+    particle.style.left = x + 'px';
+    particle.style.top = y + 'px';
+    particle.style.setProperty('--dx',Math.cos(angle) * distance + 'px');
+    particle.style.setProperty('--dy',Math.sin(angle) * distance + 'px');
+
+    document.body.appendChild(particle);
+
+    setTimeout(() => particle.remove(),1200);
+  }
+}
+
+
+/* SEAL -> OPEN ENVELOPE -> REMOVE LETTER */
+
+const sealButton = document.getElementById('sealButton');
+const envelope = document.getElementById('envelope');
+const envelopeLetter = document.getElementById('envelopeLetter');
+const intro = document.getElementById('intro');
+const letterExperience = document.getElementById('letterExperience');
+
+let hasOpened = false;
+
+function wait(ms) {
+  return new Promise(resolve => setTimeout(resolve,ms));
+}
+
+sealButton.addEventListener('click',async () => {
+  if (hasOpened) return;
+
+  hasOpened = true;
+  sealButton.disabled = true;
+
+  const rect = sealButton.getBoundingClientRect();
+
+  /* 1. Golden particles around the seal */
+  burstParticles(
+    rect.left + rect.width / 2,
+    rect.top + rect.height / 2
+  );
+
+  /* 2. Break the wax seal */
+  sealButton.classList.add('break');
+
+  await wait(550);
+
+  /* 3. Open the upper flap */
+  envelope.classList.add('open');
+
+  /*
+    Wait for the flap to finish opening.
+    This pause is intentional.
+  */
+  await wait(1650);
+
+  /*
+    4. Begin lifting the letter.
+
+    It is still behind the front pocket at this point,
+    so it appears to come from inside the envelope.
+  */
+  envelopeLetter.classList.add('rising');
+
+  /*
+    Allow the letter to rise partway out before
+    bringing it in front of the pocket.
+  */
+  await wait(900);
+
+  /*
+    5. The letter has cleared the pocket.
+    It can now move above the front envelope layer.
+  */
+  envelopeLetter.classList.add('emerged');
+
+  await wait(1050);
+
+  /*
+    6. Let the letter settle before fading the scene.
+  */
+  await wait(250);
+
+  /* 7. Fade out the opening scene */
+  intro.classList.add('hide');
+
+  await wait(1200);
+
+  intro.style.display = 'none';
+
+  /* 8. Reveal the real letter directly */
+  letterExperience.classList.add('visible');
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      letterExperience.classList.add('reveal');
+    });
+  });
+
+  await wait(300);
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+  startLetterReveals();
+  startPetals();
+});
+
+
+/* SCROLL-BASED LETTER REVEALS */
+
+let revealObserver;
+
+function startLetterReveals() {
+  const revealItems = document.querySelectorAll(
+    '.reveal-item,.memory-frame,#finalMoment'
+  );
+
+  if (revealObserver) revealObserver.disconnect();
+
+  revealObserver = new IntersectionObserver((entries,observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+        observer.unobserve(entry.target);
+      }
+    });
+  },{
+    threshold:.14,
+    rootMargin:'0px 0px -35px 0px'
+  });
+
+  revealItems.forEach(item => revealObserver.observe(item));
+}
+
+
+/* FALLING ROSE PETALS */
+
+let petalTimer;
+
+function createPetal() {
+  const container = document.getElementById('petals');
+  const petal = document.createElement('div');
+
+  petal.className = 'petal';
+  petal.textContent = Math.random() > .5 ? '✿' : '❀';
+
+  petal.style.left = Math.random() * 100 + 'vw';
+  petal.style.fontSize = (10 + Math.random() * 12) + 'px';
+  petal.style.opacity = (0.25 + Math.random() * .4).toString();
+  petal.style.animationDuration = (9 + Math.random() * 9) + 's';
+
+  container.appendChild(petal);
+
+  setTimeout(() => petal.remove(),19000);
+}
+
+function startPetals() {
+  if (petalTimer) return;
+
+  for (let i = 0; i < 8; i++) {
+    setTimeout(createPetal,i * 350);
+  }
+
+  petalTimer = setInterval(createPetal,1200);
+}
+
+
+/* REPLAY LETTER REVEALS */
+
+document.getElementById('replayButton').addEventListener('click',() => {
+  const revealItems = document.querySelectorAll(
+    '.reveal-item,.memory-frame,#finalMoment'
+  );
+
+  revealItems.forEach(item => item.classList.remove('show'));
+
+  if (revealObserver) revealObserver.disconnect();
+
+  window.scrollTo({
+    top:0,
+    behavior:'smooth'
+  });
+
+  setTimeout(startLetterReveals,650);
+});
+</script>
+
+</body>
+</html>
